@@ -287,9 +287,10 @@ export default function Experience() {
               e.preventDefault();
               navigate(0);
             }}
-            className="tone-text link-line font-sans text-xs uppercase tracking-[0.45em] transition-colors duration-700"
+            className="orimae-brand-link link-line inline-flex min-h-[44px] items-center"
+            aria-label="ORIMAE — back to top"
           >
-            ORIMAE
+            <img src="/brand/orimae-logo.svg" alt="" width={306} height={84} className="orimae-brand-mark h-auto w-[132px] md:w-[166px]" />
           </a>
           <button
             data-hover
@@ -510,7 +511,10 @@ export default function Experience() {
           </div>
 
           <div className="flex flex-col gap-5 pt-6 font-sans text-[9px] uppercase tracking-[0.3em] text-deep md:flex-row md:items-end md:justify-between md:pt-7">
-            <p>ORIMAE · Botanical fragrance house</p>
+            <div className="flex flex-col items-start gap-3">
+              <img src="/brand/orimae-logo.svg" alt="ORIMAE" width={306} height={84} className="h-auto w-[132px]" />
+              <p>Botanical fragrance house</p>
+            </div>
             <p className="text-violet/80">
               Developed by{" "}
               <Link

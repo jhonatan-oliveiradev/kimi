@@ -1,0 +1,58 @@
+name: Build static container (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Push the verified image to GitHub Container Registry"
+        type: boolean
+        default: false
+      site_url:
+        description: "Public HTTPS origin used for canonical / sitemap / social metadata"
+        type: string
+        required: true
+        default: "https://orimae.apps.enex.studio"
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      IMAGE: ghcr.io/${{ github.repository_owner }}/orimae:sha-${{ github.sha }}
+      SITE_URL: ${{ inputs.site_url }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build runtime image off-server
+        run: docker build --pull --build-arg NEXT_PUBLIC_SITE_URL="$SITE_URL" --tag "$IMAGE" .
+      - name: Smoke test static container
+        run: |
+          set -euo pipefail
+          docker run -d --name nx-static-smoke -p 127.0.0.1:18080:8080 "$IMAGE"
+          trap 'docker rm -f nx-static-smoke >/dev/null 2>&1 || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:18080/healthz; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:18080/healthz
+          curl -fsS http://127.0.0.1:18080/ -o /tmp/home.html
+          curl -fsS http://127.0.0.1:18080/og/orimae-no-01.jpg -o /tmp/og.jpg
+          curl -fsS http://127.0.0.1:18080/brand/orimae-logo.svg -o /tmp/logo.svg
+          grep -Fq '<title>ORIMAE</title>' /tmp/logo.svg
+          curl -fsS http://127.0.0.1:18080/sitemap.xml -o /tmp/sitemap.xml
+          grep -Fq "${SITE_URL%/}/" /tmp/sitemap.xml
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:18080/__nx_missing__)" = 404
+          docker image inspect --format 'Runtime image bytes: {{.Size}}' "$IMAGE"
+      - name: Publish verified image when expressly selected
+        if: ${{ inputs.publish }}
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE"
+          docker logout ghcr.io

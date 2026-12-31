@@ -1,0 +1,15 @@
+.git
+.github
+.vercel
+.next
+node_modules
+out
+dist
+coverage
+.worktrees
+.env
+.env.*
+*.log
+*.tsbuildinfo
+.DS_Store
+**/.DS_Store
