@@ -1,5 +1,7 @@
-name: Build static container (manual)
+name: Build static container
 on:
+  pull_request:
+    branches: [main]
   workflow_dispatch:
     inputs:
       publish:
@@ -22,7 +24,7 @@ jobs:
     timeout-minutes: 30
     env:
       IMAGE: ghcr.io/${{ github.repository_owner }}/orimae:sha-${{ github.sha }}
-      SITE_URL: ${{ inputs.site_url }}
+      SITE_URL: ${{ inputs.site_url || 'https://orimae.apps.enex.studio' }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -48,7 +50,7 @@ jobs:
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:18080/__nx_missing__)" = 404
           docker image inspect --format 'Runtime image bytes: {{.Size}}' "$IMAGE"
       - name: Publish verified image when expressly selected
-        if: ${{ inputs.publish }}
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish }}
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
