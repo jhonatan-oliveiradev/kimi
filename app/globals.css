@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+:root {
+  --ff-serif: "Cormorant Garamond";
+  --ff-sans: "Space Grotesk";
+  --ff-jp: "Noto Serif JP";
+}
+
 @theme {
   --color-paper: #fdfcff;
   --color-pale: #f2ecfa;
@@ -208,3 +214,8 @@ body {
     inset: -2.5rem -1.5rem;
   }
 }
+
+/* Approved ORIMAE signature; monochrome only on the dark chapters. */
+.orimae-brand-mark { transition: filter 700ms ease; }
+.ui-tone[data-tone="dark"] .orimae-brand-mark { filter: brightness(0) invert(1); }
+@media (prefers-reduced-motion: reduce) { .orimae-brand-mark { transition: none; } }

@@ -1,5 +1,7 @@
 // Central source of truth for ORIMAE's public product identity and canonical URL.
-export const SITE_URL = "https://orimae-parfums.vercel.app";
+import { getSiteOrigin } from "./site-origin.mjs";
+
+export const SITE_URL = getSiteOrigin(process.env.NEXT_PUBLIC_SITE_URL);
 
 export const SITE_NAME = "ORIMAE";
 export const PRODUCT_NAME = "ORIMAE Nº 01";

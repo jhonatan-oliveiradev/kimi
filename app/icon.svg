@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ORIMAE">
-  <rect width="64" height="64" rx="15" fill="#1B1023"/>
-  <ellipse cx="30.5" cy="32" rx="14.5" ry="18.5" fill="none" stroke="#FDFCFF" stroke-width="3"/>
-  <path d="M40.5 15.5C48.5 15.5 53 20.2 53 28.1C45.2 28.1 40.5 23.6 40.5 15.5Z" fill="#B99AD8"/>
-  <circle cx="30.5" cy="32" r="2.7" fill="#B99AD8"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 84" role="img"><title>ORIMAE</title><path d="M42 73 C42 57 22 58 11 36 C28 35 39 45 42 61 C45 45 56 35 73 36 C62 58 42 57 42 73 Z M42 55 C26 35 29 20 42 9 C55 20 58 35 42 55 Z" fill="none" stroke="#75598B" stroke-width="1.65" stroke-linejoin="round"/><path d="M42 73 C40 62 35 57 20 27 M42 73 C44 62 49 57 64 27" stroke="#75598B" stroke-width=".95" stroke-linecap="round" fill="none"/></svg>

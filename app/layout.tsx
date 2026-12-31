@@ -1,5 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Space_Grotesk, Noto_Serif_JP } from "next/font/google";
+import "@fontsource/cormorant-garamond/latin-300.css";
+import "@fontsource/cormorant-garamond/latin-300-italic.css";
+import "@fontsource/cormorant-garamond/latin-400.css";
+import "@fontsource/cormorant-garamond/latin-400-italic.css";
+import "@fontsource/cormorant-garamond/latin-500.css";
+import "@fontsource/cormorant-garamond/latin-500-italic.css";
+import "@fontsource/cormorant-garamond/latin-600.css";
+import "@fontsource/cormorant-garamond/latin-600-italic.css";
+import "@fontsource/space-grotesk/latin-300.css";
+import "@fontsource/space-grotesk/latin-400.css";
+import "@fontsource/space-grotesk/latin-500.css";
+import "@fontsource/noto-serif-jp/400.css";
 import {
   PRODUCT_NAME,
   SITE_DESCRIPTION,
@@ -10,25 +21,6 @@ import {
   SOCIAL_TITLE,
 } from "@/lib/site";
 import "./globals.css";
-
-const serif = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--ff-serif",
-});
-
-const sans = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  variable: "--ff-sans",
-});
-
-const jp = Noto_Serif_JP({
-  weight: ["400"],
-  variable: "--ff-jp",
-  preload: false,
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -111,6 +103,7 @@ const structuredData = {
       "@id": `${SITE_URL}/#brand`,
       name: SITE_NAME,
       url: SITE_URL,
+      logo: `${SITE_URL}/brand/orimae-logo.svg`,
       slogan: "Between Nature and Skin",
       description: SITE_DESCRIPTION,
     },
@@ -158,7 +151,7 @@ const structuredData = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable} ${jp.variable}`}>
+    <html lang="en">
       <body>
         <script
           type="application/ld+json"
